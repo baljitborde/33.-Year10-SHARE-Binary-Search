@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Share Task – Binary Search – Year 10</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+input[type="radio"] { position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+
+label.opt {
+  display:block; font-family:'Lato',sans-serif; font-size:14pt;
+  padding:11px 18px; border:2px solid #d0d0d0; border-radius:6px;
+  background:#ffffff; color:#333333; cursor:pointer; margin-bottom:10px;
+  line-height:1.4; user-select:none; -webkit-user-select:none;
+}
+label.opt:hover { background:#e3f2fd; border-color:#007BA6; }
+
+.fb { display:none; font-family:'Lato',sans-serif; font-size:14pt;
+      line-height:1.65; padding:14px 18px; border-radius:6px; margin-top:14px; }
+.fb-ok  { background:#e8f5e9; color:#1b5e20; border:1px solid #81c784; }
+.fb-bad { background:#ffebee; color:#7f0000; border:1px solid #ef9a9a; }
+.reveal-correct { display:none; }
+
+/* MCQ CSS engine: correct = b */
+#q_a:checked ~ .qbox label.opt,
+#q_b:checked ~ .qbox label.opt,
+#q_c:checked ~ .qbox label.opt,
+#q_d:checked ~ .qbox label.opt { pointer-events:none; cursor:default; }
+
+#q_b:checked ~ .qbox label[for="q_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_b:checked ~ .qbox .fb-ok           { display:block; }
+#q_b:checked ~ .qbox .reveal-correct  { display:block; }
+
+#q_a:checked ~ .qbox label[for="q_a"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_a:checked ~ .qbox label[for="q_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_a:checked ~ .qbox .fb-bad-a        { display:block; }
+
+#q_c:checked ~ .qbox label[for="q_c"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_c:checked ~ .qbox label[for="q_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_c:checked ~ .qbox .fb-bad-c        { display:block; }
+
+#q_d:checked ~ .qbox label[for="q_d"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_d:checked ~ .qbox label[for="q_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_d:checked ~ .qbox .fb-bad-d        { display:block; }
+</style>
+</head>
+
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;">
+<div style="max-width:900px;margin:0 auto;padding:0 0 60px;">
+
+<!-- HEADER BANNER -->
+<div style="background:#007BA6;padding:28px 40px 24px;">
+  <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:rgba(255,255,255,0.72);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">
+    Year 10 Computer Science &nbsp;&middot;&nbsp; Edexcel iGCSE 4CP0
+  </div>
+  <div style="font-family:'Lato',sans-serif;font-size:22pt;font-weight:700;color:#ffffff;margin:0 0 5px;">
+    &#128257; Share Task &mdash; Binary Search
+  </div>
+  <div style="font-family:'Lato',sans-serif;font-size:13pt;color:rgba(255,255,255,0.88);">
+    Answer the question &nbsp;&middot;&nbsp; Check your answer
+  </div>
+  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; ~5 minutes</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 1 question</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; Midpoint, trace &amp; return value</span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div style="padding:36px 40px 0;">
+
+  <!-- Task header -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">Q</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">The Question</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9733; Exam style</div>
+  </div>
+
+  <!-- Scenario box -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">Scenario</div>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">
+      A student runs a binary search algorithm to find the value <strong>31</strong> in the sorted list below.
+      Positions start at <strong>0</strong>. The midpoint is calculated as <code style="font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 6px;border-radius:3px;">(low + high) DIV 2</code> using integer division.
+    </p>
+  </div>
+
+  <!-- Sorted list visual + pseudocode side by side -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;">
+    <div>
+      <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">The sorted list</div>
+      <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:16px 18px;">
+        <!-- position labels -->
+        <div style="display:flex;gap:4px;margin-bottom:6px;">
+          <div style="text-align:center;font-family:'Courier New',monospace;font-size:10pt;color:#007BA6;font-weight:700;width:42px;">pos 0</div>
+          <div style="text-align:center;font-family:'Courier New',monospace;font-size:10pt;color:#007BA6;font-weight:700;width:42px;">pos 1</div>
+          <div style="text-align:center;font-family:'Courier New',monospace;font-size:10pt;color:#007BA6;font-weight:700;width:42px;">pos 2</div>
+          <div style="text-align:center;font-family:'Courier New',monospace;font-size:10pt;color:#007BA6;font-weight:700;width:42px;">pos 3</div>
+          <div style="text-align:center;font-family:'Courier New',monospace;font-size:10pt;color:#388e3c;font-weight:700;width:42px;">pos 4</div>
+          <div style="text-align:center;font-family:'Courier New',monospace;font-size:10pt;color:#007BA6;font-weight:700;width:42px;">pos 5</div>
+          <div style="text-align:center;font-family:'Courier New',monospace;font-size:10pt;color:#007BA6;font-weight:700;width:42px;">pos 6</div>
+          <div style="text-align:center;font-family:'Courier New',monospace;font-size:10pt;color:#007BA6;font-weight:700;width:42px;">pos 7</div>
+        </div>
+        <!-- value tiles -->
+        <div style="display:flex;gap:4px;">
+          <div style="background:#1e1e2e;border-radius:5px;padding:10px 0;text-align:center;font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#b5cea8;width:42px;">4</div>
+          <div style="background:#1e1e2e;border-radius:5px;padding:10px 0;text-align:center;font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#b5cea8;width:42px;">9</div>
+          <div style="background:#1e1e2e;border-radius:5px;padding:10px 0;text-align:center;font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#b5cea8;width:42px;">15</div>
+          <div style="background:#1e1e2e;border-radius:5px;padding:10px 0;text-align:center;font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#b5cea8;width:42px;">22</div>
+          <div style="background:#1e1e2e;border:2px solid #388e3c;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#a6e3a1;width:42px;">31</div>
+          <div style="background:#1e1e2e;border-radius:5px;padding:10px 0;text-align:center;font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#b5cea8;width:42px;">47</div>
+          <div style="background:#1e1e2e;border-radius:5px;padding:10px 0;text-align:center;font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#b5cea8;width:42px;">58</div>
+          <div style="background:#1e1e2e;border-radius:5px;padding:10px 0;text-align:center;font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#b5cea8;width:42px;">63</div>
+        </div>
+        <div style="margin-top:10px;font-family:'Lato',sans-serif;font-size:12pt;color:#555;">
+          Target = <strong>31</strong> &nbsp;&nbsp;&bull;&nbsp;&nbsp; List is <strong>sorted ascending</strong>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">The pseudocode</div>
+      <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;overflow-x:auto;">
+        <code style="font-family:'Courier New',Courier,monospace;font-size:11pt;line-height:2;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cba6f7;">PROCEDURE</span> <span style="color:#89b4fa;">binarySearch</span>(<span style="color:#fab387;">myList</span>, <span style="color:#fab387;">target</span>)
+    <span style="color:#fab387;">low</span> = <span style="color:#b5cea8;">0</span>
+    <span style="color:#fab387;">high</span> = <span style="color:#89b4fa;">LENGTH</span>(<span style="color:#fab387;">myList</span>) - <span style="color:#b5cea8;">1</span>
+    <span style="color:#cba6f7;">WHILE</span> <span style="color:#fab387;">low</span> &lt;= <span style="color:#fab387;">high</span>
+        <span style="color:#fab387;">mid</span> = (<span style="color:#fab387;">low</span> + <span style="color:#fab387;">high</span>) <span style="color:#cba6f7;">DIV</span> <span style="color:#b5cea8;">2</span>
+        <span style="color:#cba6f7;">IF</span> <span style="color:#fab387;">myList</span>[<span style="color:#fab387;">mid</span>] = <span style="color:#fab387;">target</span> <span style="color:#cba6f7;">THEN</span>
+            <span style="color:#cba6f7;">RETURN</span> <span style="color:#fab387;">mid</span>
+        <span style="color:#cba6f7;">ELSE IF</span> <span style="color:#fab387;">target</span> &lt; <span style="color:#fab387;">myList</span>[<span style="color:#fab387;">mid</span>] <span style="color:#cba6f7;">THEN</span>
+            <span style="color:#fab387;">high</span> = <span style="color:#fab387;">mid</span> - <span style="color:#b5cea8;">1</span>
+        <span style="color:#cba6f7;">ELSE</span>
+            <span style="color:#fab387;">low</span> = <span style="color:#fab387;">mid</span> + <span style="color:#b5cea8;">1</span>
+        <span style="color:#cba6f7;">END IF</span>
+    <span style="color:#cba6f7;">END WHILE</span>
+    <span style="color:#cba6f7;">RETURN</span> <span style="color:#b5cea8;">-1</span>
+<span style="color:#cba6f7;">END PROCEDURE</span></code>
+      </div>
+    </div>
+  </div>
+
+  <!-- Question card -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:4px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:12px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:6px;line-height:1.5;">When this algorithm runs, which option correctly describes what happens?</div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:16px;">Trace through the algorithm carefully &mdash; calculate each midpoint using <code style="font-family:'Courier New',monospace;">(low + high) DIV 2</code> before choosing your answer.</div>
+
+    <input type="radio" id="q_a" name="q">
+    <input type="radio" id="q_b" name="q">
+    <input type="radio" id="q_c" name="q">
+    <input type="radio" id="q_d" name="q">
+
+    <div class="qbox">
+
+      <!-- Option A -->
+      <label for="q_a" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">A</span>
+        The algorithm makes <strong>2 comparisons</strong> and returns position <strong>4</strong>, finding the target on the second midpoint check
+      </label>
+
+      <!-- Option B — CORRECT -->
+      <label for="q_b" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">B</span>
+        The algorithm makes <strong>3 comparisons</strong>, narrows the search range twice before finding the target, and returns position <strong>4</strong>
+      </label>
+
+      <!-- Option C -->
+      <label for="q_c" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">C</span>
+        The algorithm checks each item from left to right one at a time, making <strong>5 comparisons</strong> before finding 31 at position 4
+      </label>
+
+      <!-- Option D -->
+      <label for="q_d" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">D</span>
+        The algorithm returns <strong>&minus;1</strong> because binary search requires the list to be sorted in <strong>descending</strong> order, and this list is ascending
+      </label>
+
+      <!-- CORRECT: B -->
+      <div class="fb fb-ok">
+        &#10003; <strong>Correct!</strong> Here is the full trace through the algorithm step by step:
+        <div class="reveal-correct">
+
+          <!-- Full trace table -->
+          <div style="overflow-x:auto;margin-top:12px;">
+            <table style="width:100%;border-collapse:collapse;font-family:'Lato',sans-serif;font-size:13pt;">
+              <thead>
+                <tr>
+                  <th style="background:#007BA6;color:#fff;padding:9px 12px;text-align:center;font-weight:700;border:1px solid #007BA6;">Step</th>
+                  <th style="background:#007BA6;color:#fff;padding:9px 12px;text-align:center;font-weight:700;border:1px solid #007BA6;">Low</th>
+                  <th style="background:#007BA6;color:#fff;padding:9px 12px;text-align:center;font-weight:700;border:1px solid #007BA6;">High</th>
+                  <th style="background:#007BA6;color:#fff;padding:9px 12px;text-align:center;font-weight:700;border:1px solid #007BA6;">Mid<br><span style="font-weight:400;font-size:11pt;">(low+high) DIV 2</span></th>
+                  <th style="background:#007BA6;color:#fff;padding:9px 12px;text-align:center;font-weight:700;border:1px solid #007BA6;">list[mid]</th>
+                  <th style="background:#007BA6;color:#fff;padding:9px 12px;text-align:center;font-weight:700;border:1px solid #007BA6;">Compare to 31</th>
+                  <th style="background:#007BA6;color:#fff;padding:9px 12px;text-align:left;font-weight:700;border:1px solid #007BA6;">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;">1</td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;font-family:'Courier New',monospace;">0</td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;font-family:'Courier New',monospace;">7</td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;font-family:'Courier New',monospace;">(0+7) DIV 2 = <strong>3</strong></td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;font-family:'Courier New',monospace;">22</td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;">31 &gt; 22</td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;">Target in right half &rarr; <code style="font-family:'Courier New',monospace;">low = 3+1 = 4</code></td>
+                </tr>
+                <tr style="background:#f9f9f9;">
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;">2</td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;font-family:'Courier New',monospace;">4</td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;font-family:'Courier New',monospace;">7</td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;font-family:'Courier New',monospace;">(4+7) DIV 2 = <strong>5</strong></td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;font-family:'Courier New',monospace;">47</td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;">31 &lt; 47</td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;">Target in left half &rarr; <code style="font-family:'Courier New',monospace;">high = 5-1 = 4</code></td>
+                </tr>
+                <tr style="background:#e8f5e9;">
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;font-weight:700;color:#1b5e20;">3</td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;font-family:'Courier New',monospace;font-weight:700;color:#1b5e20;">4</td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;font-family:'Courier New',monospace;font-weight:700;color:#1b5e20;">4</td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;font-family:'Courier New',monospace;font-weight:700;color:#1b5e20;">(4+4) DIV 2 = <strong>4</strong></td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;font-family:'Courier New',monospace;font-weight:700;color:#1b5e20;">31</td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;text-align:center;font-weight:700;color:#1b5e20;">31 = 31 &#10003;</td>
+                  <td style="padding:8px 12px;border:1px solid #d0d0d0;font-weight:700;color:#1b5e20;">Match found! RETURN 4 and stop</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Half-discarding visual -->
+          <div style="margin-top:16px;">
+            <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">How the search space shrank each step:</div>
+            <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 18px;">
+              <!-- Step 1 -->
+              <div style="margin-bottom:12px;">
+                <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#555;margin-bottom:6px;">Step 1 &mdash; check mid = position 3 (value 22):</div>
+                <div style="display:flex;gap:4px;">
+                  <div style="background:#1e1e2e;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#b5cea8;width:42px;">4</div>
+                  <div style="background:#1e1e2e;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#b5cea8;width:42px;">9</div>
+                  <div style="background:#1e1e2e;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#b5cea8;width:42px;">15</div>
+                  <div style="background:#C62828;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#fff;width:42px;">22</div>
+                  <div style="background:#1e1e2e;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#b5cea8;width:42px;">31</div>
+                  <div style="background:#1e1e2e;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#b5cea8;width:42px;">47</div>
+                  <div style="background:#1e1e2e;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#b5cea8;width:42px;">58</div>
+                  <div style="background:#1e1e2e;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#b5cea8;width:42px;">63</div>
+                  <div style="font-family:'Lato',sans-serif;font-size:12pt;color:#C62828;font-weight:700;align-self:center;padding-left:8px;">31 &gt; 22 &rarr; discard left half, low = 4</div>
+                </div>
+              </div>
+              <!-- Step 2 -->
+              <div style="margin-bottom:12px;">
+                <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#555;margin-bottom:6px;">Step 2 &mdash; check mid = position 5 (value 47):</div>
+                <div style="display:flex;gap:4px;">
+                  <div style="background:#444;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#666;width:42px;opacity:0.4;">4</div>
+                  <div style="background:#444;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#666;width:42px;opacity:0.4;">9</div>
+                  <div style="background:#444;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#666;width:42px;opacity:0.4;">15</div>
+                  <div style="background:#444;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#666;width:42px;opacity:0.4;">22</div>
+                  <div style="background:#1e1e2e;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#b5cea8;width:42px;">31</div>
+                  <div style="background:#C62828;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#fff;width:42px;">47</div>
+                  <div style="background:#1e1e2e;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#b5cea8;width:42px;">58</div>
+                  <div style="background:#1e1e2e;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#b5cea8;width:42px;">63</div>
+                  <div style="font-family:'Lato',sans-serif;font-size:12pt;color:#C62828;font-weight:700;align-self:center;padding-left:8px;">31 &lt; 47 &rarr; discard right half, high = 4</div>
+                </div>
+              </div>
+              <!-- Step 3 -->
+              <div>
+                <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#555;margin-bottom:6px;">Step 3 &mdash; check mid = position 4 (value 31):</div>
+                <div style="display:flex;gap:4px;">
+                  <div style="background:#444;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#666;width:42px;opacity:0.4;">4</div>
+                  <div style="background:#444;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#666;width:42px;opacity:0.4;">9</div>
+                  <div style="background:#444;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#666;width:42px;opacity:0.4;">15</div>
+                  <div style="background:#444;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#666;width:42px;opacity:0.4;">22</div>
+                  <div style="background:#388e3c;border:2px solid #a6e3a1;border-radius:5px;padding:6px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#fff;width:42px;">31</div>
+                  <div style="background:#444;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#666;width:42px;opacity:0.4;">47</div>
+                  <div style="background:#444;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#666;width:42px;opacity:0.4;">58</div>
+                  <div style="background:#444;border-radius:5px;padding:8px 0;text-align:center;font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#666;width:42px;opacity:0.4;">63</div>
+                  <div style="font-family:'Lato',sans-serif;font-size:12pt;color:#388e3c;font-weight:700;align-self:center;padding-left:8px;">31 = 31 &#10003; &rarr; RETURN 4</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key takeaways -->
+          <div style="margin-top:14px;font-family:'Lato',sans-serif;font-size:13pt;color:#1b5e20;">
+            <strong>Three key points to remember:</strong>
+            <ul style="margin:8px 0 0;padding-left:1.4em;line-height:1.8;">
+              <li>The midpoint is always calculated as <code style="font-family:'Courier New',monospace;">(low + high) DIV 2</code>. <strong>DIV means integer division</strong> &mdash; always round down. Here: (0+7) DIV 2 = 3, not 3.5.</li>
+              <li>Each step <strong>discards half the remaining list</strong>. After step 1, positions 0&ndash;3 are gone. After step 2, positions 5&ndash;7 are gone. Only position 4 remains &mdash; found on the third check.</li>
+              <li>Binary search requires the list to be sorted in <strong>ascending or descending</strong> order &mdash; either works, as long as it is consistent. It does <em>not</em> have to be descending.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- WRONG: A -->
+      <div class="fb fb-bad fb-bad-a">
+        &#10007; <strong>Not quite.</strong> Trace through carefully using <code style="font-family:'Courier New',monospace;">(low + high) DIV 2</code> at each step. Step 1: mid = (0+7) DIV 2 = 3, list[3] = 22, 31 &gt; 22 so low becomes 4. Step 2: mid = (4+7) DIV 2 = 5, list[5] = 47, 31 &lt; 47 so high becomes 4. Step 3: mid = (4+4) DIV 2 = 4, list[4] = 31 &mdash; match! That is <strong>3 comparisons</strong>, not 2.
+      </div>
+
+      <!-- WRONG: C -->
+      <div class="fb fb-bad fb-bad-c">
+        &#10007; <strong>Not quite.</strong> You have described how a <strong>linear search</strong> works &mdash; checking items one at a time from left to right. A binary search works completely differently: it <strong>calculates a midpoint</strong>, compares the target against that middle value, and discards the half that cannot contain the target. It does not check items sequentially.
+      </div>
+
+      <!-- WRONG: D -->
+      <div class="fb fb-bad fb-bad-d">
+        &#10007; <strong>Not quite.</strong> Binary search works on a list sorted in <strong>ascending or descending order</strong> &mdash; either is valid, as long as the order is consistent. This list is sorted in ascending order, which is perfectly correct for binary search. The algorithm will find 31 and return its position &mdash; it will <strong>not</strong> return &minus;1.
+      </div>
+
+    </div>
+  </div><!-- end question card -->
+
+  <!-- Closing strip -->
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:13px 18px;border-radius:0 6px 6px 0;margin-top:28px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">
+      Well done for completing the Share Task! Be ready to discuss your answer &mdash; your teacher will go through the solution with the class.
+    </p>
+  </div>
+
+</div><!-- /padding -->
+</div><!-- /max-width -->
+</body>
+</html>
